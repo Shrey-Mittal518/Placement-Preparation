@@ -199,3 +199,46 @@ int main() {
 
     return 0;
 }*/
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    if (n < 2) {
+        cout << "At least two elements required.";
+        return 0;
+    }
+
+    vector<int> arr(n);
+
+    cout << "Enter elements: ";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    sort(arr.begin(), arr.end());
+
+    int largest = arr[n - 1];
+    bool found = false;
+
+    for (int i = n - 2; i >= 0; i--) {
+        if (arr[i] != largest) {
+            cout << "Largest: " << largest << endl;
+            cout << "Second largest: " << arr[i] << endl;
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        cout << "Largest: " << largest << endl;
+        cout << "No distinct second-largest element." << endl;
+    }
+
+    return 0;
+}
