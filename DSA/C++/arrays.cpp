@@ -245,27 +245,127 @@ int main() {
 
     return 0;
 }
-*/
+*/ 
+
+// This is left rotation by one position in an array using vector. It takes input 
+// from the user for the number of elements and the elements themselves, 
+// performs a left rotation by one position, and then outputs the modified array.
+// #include <iostream>
+// #include <vector>
+// using namespace std;
+// int main() {
+//     int n;
+//     cout << "Enter number of elements: ";
+//     cin >> n;
+//     vector<int> arr(n);
+//     cout << "Enter elements: ";
+//     for(int i = 0; i < n; i++) {
+//         cin >> arr[i];
+//     }
+//     int temp=arr[0];
+//     for(int i=0;i<n-1;i++) {
+//         arr[i]=arr[i+1];
+//     }
+//     arr[n-1]=temp;
+//     cout << "Array after left rotation: ";
+//     for(int i = 0; i < n; i++) {
+//         cout << arr[i] << " ";
+//     }
+//     return 0;
+// }
+
+
+// left rotation by K positions
+// #include <iostream>
+// #include <vector>
+// using namespace std;
+// int main() {
+//     int n,k;
+//     cout<<"Enter number of elements:";
+//     cin>>n;
+//     cout<<"Enter number of rotations:";
+//     cin>>k;
+//     vector<int> arr(n);
+//     cout<<"Enter number of elements:";
+//     for(int i=0;i<n;i++) {
+//         cin>>arr[i];
+//     }
+//     k=k%n; // to handle cases where k is greater than n
+//     for(int j=0;j<k;j++) {
+//         int temp=arr[0];
+//         for(int i=0;i<n-1;i++) {
+//             arr[i]=arr[i+1];
+//         }
+//         arr[n-1]=temp;
+//     }
+//     cout<<"Array after left rotation: ";
+//     for(int i=0;i<n;i++) {
+//         cout<<arr[i]<<" ";
+//     }
+//     cout<<endl;
+//     return 0;   
+// }
+
+// left rotation using reversal algorithm
+// #include <iostream>
+// #include <vector>
+// #include <algorithm>
+// using namespace std;
+// int main() {
+//     int n,k;
+//     cout<<"Enter number of elements:";
+//     cin>>n;
+//     if(n<=0) {
+//         cout<<"Invalid array size";
+//         return 0;
+//     }
+//     cout<<"Enter number of rotations:";
+//     cin>>k;
+//     vector<int> arr(n);
+//     cout<<"Enter array elements :";
+//     for(int i=0;i<n;i++) {
+//         cin>>arr[i];
+//     }
+//     k=k%n;
+//     reverse(arr.begin(),arr.begin()+k);
+//     reverse(arr.begin()+k,arr.end());
+//     reverse(arr.begin(),arr.end());
+//     cout<<"Array after left rotation: ";
+//     for(int i=0; i<n; i++) {
+//         cout<<arr[i]<<" ";
+//     }
+//     cout<<endl;
+//     return 0;
+// }
+
+// right rotation using reversal algorithm
 #include <iostream>
 #include <vector>
+#include <algorithm>
 using namespace std;
-int main() {
-    int n;
-    cout << "Enter number of elements: ";
-    cin >> n;
+int main () {
+    int n,k;
+    cout<<"Enter number of elements:";
+    cin>>n;
+    if(n<=0) {
+        cout<<"Invalid array size";
+        return 0;
+    }
+    cout<<"Enter number of rotations";
+    cin>>k;
     vector<int> arr(n);
-    cout << "Enter elements: ";
-    for(int i = 0; i < n; i++) {
-        cin >> arr[i];
+    cout<<"Enter array elements:";
+    for(int i=0;i<n;i++) {
+        cin>>arr[i];
     }
-    int temp=arr[0];
-    for(int i=0;i<n-1;i++) {
-        arr[i]=arr[i+1];
+    k=k%n;
+    reverse(arr.begin(),arr.end());
+    reverse(arr.begin(),arr.begin()+k);
+    reverse(arr.begin()+k,arr.end());
+    cout<<"Resultant array :"<<endl;
+    for(int i=0;i<n;i++) {
+        cout<<arr[i]<<" ";
     }
-    arr[n-1]=temp;
-    cout << "Array after left rotation: ";
-    for(int i = 0; i < n; i++) {
-        cout << arr[i] << " ";
-    }
+    cout<<endl;
     return 0;
 }
