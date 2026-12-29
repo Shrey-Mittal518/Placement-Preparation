@@ -1,0 +1,24 @@
+body {
+    background-color: lightblue;
+}
+
+h1 {
+    color: darkblue;
+    text-align: center;
+}
+
+p {
+    font-size: 18px;
+}
+
+p {
+    color: blue;
+}
+
+#heading {
+    color: green;
+}
+
+.heading {
+    color: red;
+}
